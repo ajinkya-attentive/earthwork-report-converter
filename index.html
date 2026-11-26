@@ -296,7 +296,7 @@ kbd{font-family:var(--mono);font-size:11px;background:#eaf0ec;border:1px solid v
   <div class="app-tabs" role="tablist" aria-label="Earthwork tools">
     <button class="app-tab" id="tab-report" type="button" role="tab" aria-selected="true" aria-controls="panel-report" tabindex="0">Earthwork report</button>
     <button class="app-tab" id="tab-materials" type="button" role="tab" aria-selected="false" aria-controls="panel-materials" tabindex="-1">Select fill / Moisture conditioning</button>
-<button class="app-tab" id="tab-final" role="tab" aria-selected="false" aria-controls="panel-final" tabindex="-1">Final Excel</button><button class="app-tab" id="tab-sheet" role="tab" aria-selected="false" aria-controls="panel-sheet" tabindex="-1">Project Sheet</button>
+<button class="app-tab" id="tab-final" role="tab" aria-selected="false" aria-controls="panel-final" tabindex="-1">Final Excel</button><button class="app-tab" id="tab-sheet" role="tab" aria-selected="false" aria-controls="panel-sheet" tabindex="-1">Project Sheet</button><button class="app-tab" id="tab-units" type="button" role="tab" aria-selected="false" aria-controls="panel-units" tabindex="-1">Unit Converter</button>
   </div>
   <section id="panel-report" role="tabpanel" aria-labelledby="tab-report">
   <header>
@@ -404,6 +404,9 @@ kbd{font-family:var(--mono);font-size:11px;background:#eaf0ec;border:1px solid v
 <label><input id="final-placeholder" type="checkbox" checked disabled> Replace numeric 0.1 earthwork quantities with 0 (both formats).</label>
 <p id="final-status" role="status">Choose a raw workbook to begin.</p><button id="final-download" class="secondary" disabled>Download Final Excel</button></div>
 <p class="resultnote">All County includes onsite, offsite and Phase 2 earthwork, erosion control and related base/subgrade Summary items. Other trades are outside this client output. No extra cut/fill factors are applied.</p><div id="final-preview"></div></section>
+<section id="panel-units" role="tabpanel" aria-labelledby="tab-units" hidden>
+<iframe id="units-frame" title="Unit converter" src="unit_converter.html" loading="lazy" style="width:100%;height:1500px;border:0;display:block" onload="try{var d=this.contentDocument;this.style.height=d.documentElement.scrollHeight+'px'}catch(e){}"></iframe>
+</section>
 <section id="panel-sheet" role="tabpanel" aria-labelledby="tab-sheet" hidden>
 <style>
 #panel-sheet{--ink:#173e32;--muted:#637f70;--line:#dbe8e0;--brand:#168365;--brand2:#0f5b49;color:var(--ink)}
@@ -1231,7 +1234,7 @@ syncFactor();
 <script>
 // Standalone calculators: no uploaded report or external library is required.
 (function(){
-  const tabs = ['tab-report','tab-materials','tab-final','tab-sheet'].map(id=>document.getElementById(id));
+  const tabs = ['tab-report','tab-materials','tab-final','tab-sheet','tab-units'].map(id=>document.getElementById(id));
   function selectTab(selected){
     tabs.forEach(tab=>{
       const active=tab===selected;
